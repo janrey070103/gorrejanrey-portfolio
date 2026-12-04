@@ -1,15 +1,30 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { SKILLS, PROJECTS, EXPERIENCE, QUICK_QUESTIONS, CERTIFICATIONS } from './data';
+import { SKILLS, SKILL_CARDS, PROJECTS, EXPERIENCE, QUICK_QUESTIONS, CERTIFICATIONS } from './data';
 import { generateReply } from './gemini';
 import './index.css';
 
-import { SiGo, SiLaravel, SiPhp, SiFlask, SiPython, SiMongodb, SiExpress, SiReact, SiNodedotjs, SiFirebase, SiDotnet, SiGit, SiGithub, SiMysql, SiVercel, SiNetlify , SiClaude, SiCursor, SiGoogle , SiJsonwebtokens, SiTailwindcss } from 'react-icons/si';
-import { FaJava, FaCode, FaWindows, FaBrain, FaKey, FaTree } from 'react-icons/fa';
+import { SiGo, SiLaravel, SiPhp, SiFlask, SiPython, SiMongodb, SiExpress, SiReact, SiNodedotjs, SiFirebase, SiDotnet, SiGit, SiGithub, SiMysql, SiVercel, SiNetlify , SiClaude, SiCursor, SiGoogle , SiJsonwebtokens, SiTailwindcss, SiJavascript } from 'react-icons/si';
+import { FaJava, FaCode, FaWindows, FaBrain, FaKey, FaTree, FaTools, FaCompactDisc, FaMicrochip, FaNetworkWired, FaMoneyBillWave, FaClock, FaKeyboard, FaClipboardCheck, FaTruck, FaMicrosoft } from 'react-icons/fa';
 import { TbBrandCSharp, TbLetterZ, TbBrandOpenai } from 'react-icons/tb';
 
 const getIconForSkill = (skill) => {
   const s = skill.toLowerCase();
   if (s.includes('golang')) return <SiGo className="skill-icon" />;
+  if (s === 'troubleshooting') return <FaTools className="skill-icon" />;
+  if (s === 'os installation') return <FaCompactDisc className="skill-icon" />;
+  if (s === 'hardware assembly') return <FaMicrochip className="skill-icon" />;
+  if (s === 'basic networking') return <FaNetworkWired className="skill-icon" />;
+  if (s === 'payroll management') return <FaMoneyBillWave className="skill-icon" />;
+  if (s === 'timekeeping') return <FaClock className="skill-icon" />;
+  if (s === 'data encoding') return <FaKeyboard className="skill-icon" />;
+  if (s === 'checker') return <FaClipboardCheck className="skill-icon" />;
+  if (s === 'procurement coordination') return <FaTruck className="skill-icon" />;
+  if (s === 'microsoft office') return <FaMicrosoft className="skill-icon" />;
+  if (s === 'javascript') return <SiJavascript className="skill-icon" />;
+  if (s === 'java') return <FaJava className="skill-icon" />;
+  if (s === 'react') return <SiReact className="skill-icon" />;
+  if (s === 'node.js') return <SiNodedotjs className="skill-icon" />;
+  if (s === 'express.js') return <SiExpress className="skill-icon" />;
   if (s.includes('laravel')) return <SiLaravel className="skill-icon" />;
   if (s.includes('flask')) return <SiFlask className="skill-icon" />;
   if (s.includes('mern')) return <SiReact className="skill-icon" />;
@@ -73,7 +88,7 @@ function Chat({ isChatOpen, setIsChatOpen }) {
     const faqAnswers = {
       "What are Jan Rey's skills?": "He is currently a Golang developer! He also works across full-stack development with Laravel + PHP, the MERN stack, and Flask/Python, plus mobile with React Native and Firebase. On desktop he builds with C# and .NET. He also has hands-on experience with Machine Learning (Python, Random Forest) and backend web development using Gin.",
       "Tell me about Jan Rey's projects": "He has built several impressive systems, including G-estudio (a modern web app), Virsprout (a PHP/MySQL donor management system), JBLCF QR-Based Attendance (React/Go), and Edu-Pay Verify (MERN stack). Scroll up to the Projects section to see the full list with screenshots! He is also currently building a web app using React + Gin (Golang) and Random Forest for forecast predictive analytics machine learning.",
-      "What's Jan Rey's experience?": "He has been freelancing as a full-stack developer since 2025, building sites and software for students and small businesses. He also completed a 486-hour IT on-the-job training program in hardware diagnostics and technical support.",
+      "What's Jan Rey's experience?": "He has been freelancing as a full-stack developer since 2025, building sites and software for students and small businesses. From Sep to Nov 2026 he worked as a Site Administrative Officer at Capangpangan Constructions, handling payroll, timekeeping, and procurement. He also completed a 486-hour IT on-the-job training at Carlos Hilado Memorial State University.",
       "How can I reach Jan Rey?": "You can reach him via email at gorrejanrey@gmail.com, or use the Contact Form at the bottom of the page!"
     };
 
@@ -172,12 +187,8 @@ function App() {
   const [expandedSection, setExpandedSection] = useState(null);
   const [skillFilter, setSkillFilter] = useState("All");
 
-  const skillCategories = ["All", "Front-end", "Back-end", "Databases", "Frameworks", "AI Tools", "Tools"];
+  const skillCategories = ["All", "Front-end", "Back-end", "Databases", "Frameworks", "AI Tools", "Tools", "IT Support", "Administrative"];
   const filteredSkills = SKILLS.filter(s => skillFilter === "All" || s.category.toLowerCase() === skillFilter.toLowerCase());
-  const devSkills = filteredSkills.filter(s => s.card === "Development Skills");
-  const toolSkills = filteredSkills.filter(s => s.card === "Tools");
-  const allDevSkills = SKILLS.filter(s => s.card === "Development Skills");
-  const allToolSkills = SKILLS.filter(s => s.card === "Tools");
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [contactStatus, setContactStatus] = useState("");
 
@@ -298,25 +309,19 @@ function App() {
 
           <div className="skill-tag-area">
             {skillFilter === "All" ? (
-              <>
-                <div className="skill-group">
-                  <span className="skill-group-label">Development Skills</span>
-                  <div className="skill-tag-row">
-                    {allDevSkills.map(s => (
-                      <span className="skill-tag" key={s.name}>{s.name} {getIconForSkill(s.name)}</span>
-                    ))}
+              SKILL_CARDS.map((card, i) => (
+                <React.Fragment key={card}>
+                  {i > 0 && <div className="skill-group-divider" />}
+                  <div className="skill-group">
+                    <span className="skill-group-label">{card}</span>
+                    <div className="skill-tag-row">
+                      {SKILLS.filter(s => s.card === card).map(s => (
+                        <span className="skill-tag" key={s.name}>{s.name} {getIconForSkill(s.name)}</span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div className="skill-group-divider" />
-                <div className="skill-group">
-                  <span className="skill-group-label">Tools</span>
-                  <div className="skill-tag-row">
-                    {allToolSkills.map(s => (
-                      <span className="skill-tag" key={s.name}>{s.name} {getIconForSkill(s.name)}</span>
-                    ))}
-                  </div>
-                </div>
-              </>
+                </React.Fragment>
+              ))
             ) : (
               <div className="skill-group">
                 <span className="skill-group-label">{skillFilter}</span>
@@ -411,7 +416,7 @@ function App() {
             <div className="contact-card">
               <div className="k">HIRE ME</div>
               <div className="v">
-                <a href="JAN_REY_GORRE.pdf" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>
+                <a href="images/Gorre_Jan-Rey_Resume.pdf" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>
                   View Resume (PDF)
                 </a>
               </div>

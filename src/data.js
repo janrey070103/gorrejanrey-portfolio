@@ -1,6 +1,11 @@
 export const SKILLS = [
   // Development Skills
   { name: "Current Golang Developer", category: "back-end", card: "Development Skills" },
+  { name: "JavaScript", category: "front-end", card: "Development Skills" },
+  { name: "React", category: "front-end", card: "Development Skills" },
+  { name: "Node.js", category: "back-end", card: "Development Skills" },
+  { name: "Express.js", category: "frameworks", card: "Development Skills" },
+  { name: "Java", category: "back-end", card: "Development Skills" },
   { name: "Laravel + Vite (PHP)", category: "frameworks", card: "Development Skills" },
   { name: "Flask (Python)", category: "frameworks", card: "Development Skills" },
   { name: "MERN Stack", category: "frameworks", card: "Development Skills" },
@@ -29,8 +34,22 @@ export const SKILLS = [
   { name: "Cursor", category: "ai tools", card: "Tools" },
   { name: "Google Antigravity", category: "ai tools", card: "Tools" },
   { name: "GLM", category: "ai tools", card: "Tools" },
-  { name: "High LLM tools & prompting proficiency", category: "ai tools", card: "Development Skills" }
+  { name: "High LLM tools & prompting proficiency", category: "ai tools", card: "Development Skills" },
+  // IT Support
+  { name: "Troubleshooting", category: "it support", card: "IT Support" },
+  { name: "OS Installation", category: "it support", card: "IT Support" },
+  { name: "Hardware Assembly", category: "it support", card: "IT Support" },
+  { name: "Basic Networking", category: "it support", card: "IT Support" },
+  // Administrative
+  { name: "Payroll Management", category: "administrative", card: "Administrative" },
+  { name: "Timekeeping", category: "administrative", card: "Administrative" },
+  { name: "Data Encoding", category: "administrative", card: "Administrative" },
+  { name: "Checker", category: "administrative", card: "Administrative" },
+  { name: "Procurement Coordination", category: "administrative", card: "Administrative" },
+  { name: "Microsoft Office", category: "administrative", card: "Administrative" },
 ];
+
+export const SKILL_CARDS = ["Development Skills", "Tools", "IT Support", "Administrative"];
 
 export const PROJECTS = [
   { id: "1a8b3f", title: "G-estudio", desc: "A modern web application custom-built for client requirements.", stack: "Web · JavaScript · UI/UX", repo: "https://github.com/janrey070103/g-estudio", live: "https://g-estudio.vercel.app/", images: ["images/system-images/g-estudio/studio.png"] },
@@ -62,23 +81,29 @@ export const CERTIFICATIONS = [
 
 export const EXPERIENCE = [
   {
-    year: "2025 — Present",
-    role: "Freelance Software & Web Developer",
+    year: "2025 — Present · Negros Occidental",
+    role: "Freelance Software and Web Developer — Students and Small Businesses",
     points: [
-      "Built websites and web apps for students and small businesses.",
-      "Scoped custom solutions to fit client requirements and budget.",
-      "Ran client consultations from requirements through delivery.",
-      "Provided post-launch support and ongoing maintenance.",
+      "Deliver websites and web applications end to end for student and small-business clients, from requirements gathering through deployment and post-launch support.",
+      "Build with React, Node.js, Laravel, and Go, and deploy to Vercel and Netlify from Git/GitHub repositories.",
+      "Turn non-technical client requests into scoped features, then handle revisions and maintenance after launch.",
     ],
   },
   {
-    year: "2026 — 4 months",
-    role: "IT On-the-Job Training (486 hrs)",
+    year: "Sep — Nov 2026 · Negros Occidental",
+    role: "Site Administrative Officer — Capangpangan Constructions",
     points: [
-      "Diagnosed and resolved hardware issues across workstations.",
-      "Installed operating systems and cloned drives for upgrades.",
-      "Configured software to organizational standards.",
-      "Delivered technical support to reduce downtime.",
+      "Processed payroll for site personnel, computing wages from verified attendance records.",
+      "Monitored daily attendance and maintained accurate timekeeping records for site workers.",
+      "Coordinated procurement of construction materials and supplies to keep site operations running.",
+    ],
+  },
+  {
+    year: "2026 · 486 hours · Negros Occidental",
+    role: "IT On-the-Job Trainee — Carlos Hilado Memorial State University",
+    points: [
+      "Diagnosed and resolved hardware and software issues for university users to reduce downtime.",
+      "Installed operating systems and provided day-to-day technical support across university workstations.",
     ],
   },
 ];
