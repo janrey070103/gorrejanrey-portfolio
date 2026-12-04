@@ -153,8 +153,30 @@
     flex-direction: column;
   }
   
-  .bento-card--wide { grid-column: 1 / -1; }
   .bento-card .section-head { margin-bottom: 24px; }
+
+  /* Inner project/cert grids fill the card's height so it matches its row neighbour */
+  .bento-card > .projects-bento-grid,
+  .bento-card > .certs-bento-grid {
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
+  .bento-card .project-thumb,
+  .bento-card .cert-thumb {
+    flex: 1;
+    height: auto;
+    position: relative;
+  }
+  .bento-card .project-thumb { min-height: 130px; }
+  .bento-card .cert-thumb { min-height: 140px; }
+  .bento-card .project-thumb img,
+  .bento-card .cert-thumb > img {
+    position: absolute;
+    inset: 0;
+  }
+  .bento-card .project-info,
+  .bento-card .cert-info { flex: 0 0 auto; }
+  .bento-card .see-more-btn { margin-top: 24px; }
   .bento-card h2 { font-size: 24px; }
 
   /* ---------- Skills (directory style) ---------- */

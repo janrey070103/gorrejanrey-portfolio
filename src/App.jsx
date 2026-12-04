@@ -289,7 +289,7 @@ function App() {
       </div>
 
       <div className="bento-grid wrap">
-        <div className="bento-card bento-card--wide" id="skills">
+        <div className="bento-card" id="skills">
                     <div className="section-head">
             <h2>Skills</h2>
             <span className="section-num">01 / directory listing</span>
@@ -341,7 +341,7 @@ function App() {
             <span className="section-num">02 / commit log</span>
           </div>
                     <div className="projects-bento-grid">
-            {PROJECTS.slice(0, 2).map((p) => (
+            {PROJECTS.slice(0, 4).map((p) => (
               <div className="project-bento-card" key={p.id} onClick={() => setSelectedProject(p)}>
                 <div className="project-thumb">
                   <img src={p.images[0]} alt={`${p.title} thumbnail`} loading="lazy" />
@@ -367,7 +367,7 @@ function App() {
             <span className="section-num">03 / credentials</span>
           </div>
                     <div className="certs-bento-grid">
-            {CERTIFICATIONS.slice(0, 2).map((c) => (
+            {CERTIFICATIONS.slice(0, 4).map((c) => (
               <div className="cert-bento-card" key={c.id} onClick={() => setSelectedCert(c)}>
                 <div className="cert-thumb">
                   <img src={c.image} alt={`${c.title} certificate`} loading="lazy" />
@@ -385,7 +385,7 @@ function App() {
           <button className="btn btn-outline see-more-btn" onClick={() => setExpandedSection('certifications')}>See more Certifications...</button>
         </div>
 
-        <div className="bento-card bento-card--wide" id="experience">
+        <div className="bento-card" id="experience">
           <div className="section-head">
             <h2>Experience</h2>
             <span className="section-num">04 / timeline</span>
