@@ -153,6 +153,7 @@
     flex-direction: column;
   }
   
+  .bento-card--wide { grid-column: 1 / -1; }
   .bento-card .section-head { margin-bottom: 24px; }
   .bento-card h2 { font-size: 24px; }
 

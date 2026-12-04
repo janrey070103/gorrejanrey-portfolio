@@ -289,7 +289,7 @@ function App() {
       </div>
 
       <div className="bento-grid wrap">
-        <div className="bento-card" id="skills">
+        <div className="bento-card bento-card--wide" id="skills">
                     <div className="section-head">
             <h2>Skills</h2>
             <span className="section-num">01 / directory listing</span>
@@ -385,7 +385,7 @@ function App() {
           <button className="btn btn-outline see-more-btn" onClick={() => setExpandedSection('certifications')}>See more Certifications...</button>
         </div>
 
-        <div className="bento-card" id="experience">
+        <div className="bento-card bento-card--wide" id="experience">
           <div className="section-head">
             <h2>Experience</h2>
             <span className="section-num">04 / timeline</span>
